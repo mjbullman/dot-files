@@ -4,17 +4,17 @@ Guidance for Claude Code working in this repository.
 
 ## Repository Overview
 
-Personal dotfiles for a macOS/Unix development environment: Neovim (lazy.nvim), Tmux, Zsh (Oh My Zsh + Starship), Ghostty. Everything uses the Catppuccin Mocha theme — match it when adding anything with colours.
+Personal dotfiles for a macOS/Unix development environment: Neovim (lazy.nvim), Herdr (`herdr/`, `herdr-app/`), Tmux, Zsh (Oh My Zsh + Starship), Ghostty, plus lazygit (`config.yml`), lazydocker and opencode configs. Everything uses the Catppuccin Mocha theme — match it when adding anything with colours.
 
 Layout is discoverable by listing directories; only the non-obvious parts are documented below.
 
 ## Installation
 
-`scripts/install_dotfiles.sh` detects macOS vs Linux, clones to `~/.dotfiles`, symlinks into `$HOME`, and installs dependencies (Oh My Zsh, TPM). Shared bash helpers live in `scripts/utils/`.
+`scripts/install_dotfiles.sh` detects macOS vs Linux, clones to `~/.dotfiles`, symlinks into `$HOME`, and installs dependencies (Oh My Zsh, TPM). Shared bash helpers live in `scripts/utils/`. It does **not** link `neovim/`; `~/.config/nvim` → `~/.dotfiles/neovim` is a manual symlink.
 
 **Git config**: personal name/email live in `~/.gitconfig.local`, which is **not committed**. The tracked `.gitconfig` pulls it in via `[include]`. The install script creates it by prompting on first run — never hardcode identity into `.gitconfig`.
 
-`scripts/dev_env.sh` creates or re-attaches the `MJBDotFiles` tmux session with nvim/claude/lazygit windows.
+`scripts/dev_env.sh` creates or re-attaches the `MJBDotFiles` Herdr session with nvim/claude/lazygit tabs. A stopped session is deleted and rebuilt, because Herdr restores the layout but not the programs.
 
 ## Neovim
 
@@ -22,7 +22,7 @@ Layout is discoverable by listing directories; only the non-obvious parts are do
 
 **Where things go:**
 - `lua/plugins/*.lua` — plugin specs. Anything non-trivial delegates to a matching `lua/config/*.lua`.
-- `lua/disabled/{plugins,config}/` — parked plugins. lazy.nvim only scans `lua/plugins/`, so these are inert without needing `enabled = false`. Currently: `auto-pairs`, `copilot`, `chatgpt`, `kulala` (REST client for `.http` files), `supermaven`.
+- `lua/disabled/{plugins,config}/` — parked plugins. lazy.nvim only scans `lua/plugins/`, so these are inert without needing `enabled = false`. Currently: `auto-pairs`, `codeium`, `copilot`, `chatgpt`, `kulala` (REST client for `.http` files), `supermaven`.
 - `neovim/lazy-lock.json` — pinned versions, and the **authoritative list of what is actually installed**. A plugin listed in a spec but absent here was never cloned.
 
 **Verifying a change** — always do this rather than asserting it works:
@@ -57,9 +57,7 @@ To add a server: add its name to the `vim.lsp.enable()` list in `lua/config/lsp.
 
 ### Completion
 
-Blink.cmp (`lua/config/blink.lua`). Sources ranked by `score_offset`: LSP 120, lazydev 90, Codeium 85, snippets 50, path 10, buffer −20. To add a source, put it in `sources.default` and define the provider in `sources.providers`.
-
-**Codeium is the only AI assistant, and it is popup-only.** Both `virtual_text.enabled` and `enable_cmp_source` are `false`; it reaches the editor solely as a Blink source (`module = 'codeium.blink'`). There is deliberately **no inline ghost text** — short, LSP-shaped completions are preferred over multi-line blocks. This needs *two* switches, not one: Codeium's own `virtual_text.enabled`, and Blink's `completion.ghost_text.enabled` (`lua/config/blink.lua`), which previews the selected item inline and renders multi-line completions as `virt_lines`. Blink's `show_with_menu` defaults to `true`, so leaving it on draws ghost text *alongside* the popup, not instead of it. Do not reinstate Supermaven to get "shorter" suggestions: its model emits long ghost text by design and has no length setting.
+Blink.cmp (`lua/config/blink.lua`). Sources ranked by `score_offset`: LSP 120, lazydev 90, snippets 50, path 10, buffer −20. To add a source, put it in `sources.default` and define the provider in `sources.providers`.
 
 ### snacks.nvim gotchas
 
@@ -78,7 +76,7 @@ Buffer cycling must use `BufferLineCycleNext` / `BufferLineCyclePrev`, not `:bne
 `.tmux.conf`. Prefix is `Ctrl+A`; reload with `Ctrl+A` then `r`. Splits `|` and `-`, vim-style resize with `h/j/k/l`, base index 1, status bar at top.
 
 - `allow-passthrough on` is **required** for snacks.image to draw through tmux into Ghostty.
-- vim-tmux-navigator is **commented out**, so `Ctrl+h/j/k/l` does not cross between tmux panes and Neovim splits. The matching Neovim plugin sits in `neovim/lua/disabled/`.
+- vim-tmux-navigator is **commented out**, so `Ctrl+h/j/k/l` does not cross between tmux panes and Neovim splits. The matching Neovim plugin has been removed entirely.
 
 ## Zsh
 
