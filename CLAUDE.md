@@ -10,8 +10,7 @@ Layout is discoverable by listing directories; only the non-obvious parts are do
 
 ## Installation
 
-`scripts/install_dotfiles.sh` detects macOS vs Linux, clones to `~/.dotfiles`, symlinks into `$HOME`, and installs dependencies (Oh My Zsh, TPM). Shared bash helpers live in `scripts/utils/`. It does **not** link `neovim/`; `~/.config/nvim` → `~/.dotfiles/neovim` is a manual symlink.
-
+`scripts/install_dotfiles.sh` detects macOS vs Linux, clones to `~/.dotfiles`, symlinks into `$HOME`, and installs dependencies (Oh My Zsh, TPM). Shared bash helpers live in `scripts/utils/`.
 **Git config**: personal name/email live in `~/.gitconfig.local`, which is **not committed**. The tracked `.gitconfig` pulls it in via `[include]`. The install script creates it by prompting on first run — never hardcode identity into `.gitconfig`.
 
 `scripts/dev_env.sh` creates or re-attaches the `MJBDotFiles` Herdr session with nvim/claude/lazygit tabs. A stopped session is deleted and rebuilt, because Herdr restores the layout but not the programs.
