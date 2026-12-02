@@ -92,10 +92,10 @@ function install_oh_my_zsh() {
 }
 
 function install_gitconfig() {
-    if [[ -f "$DOTFILES_DIR/.gitconfig" ]]; then
+    if [[ -f "$DOTFILES_DIR/git/.gitconfig" ]]; then
         print_banner "Installing Git Configuration"
 
-        if ln -sf "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"; then
+        if ln -sf "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"; then
             print_success ".gitconfig installed!"
         else
             print_error "Failed to install .gitconfig!"
@@ -130,62 +130,62 @@ EOF
 }
 
 function install_zsh_configs() {
-    if [[ -f "$DOTFILES_DIR/.zshrc" ]]; then
+    if [[ -f "$DOTFILES_DIR/zsh/.zshrc" ]]; then
         print_banner "Installing Zsh Configurations"
 
-        if ln -sf "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"; then
+        if ln -sf "$DOTFILES_DIR/zsh/.zshrc" "$HOME/.zshrc"; then
             print_success ".zshrc installed!"
         else
             print_error "Failed to install .zshrc!"
         fi
     fi
 
-    if [[ -f "$DOTFILES_DIR/.zprofile" ]]; then
+    if [[ -f "$DOTFILES_DIR/zsh/.zprofile" ]]; then
         print_banner "Installing Zsh Profile"
 
-        if ln -sf "$DOTFILES_DIR/.zprofile" "$HOME/.zprofile"; then
+        if ln -sf "$DOTFILES_DIR/zsh/.zprofile" "$HOME/.zprofile"; then
             print_success ".zprofile installed!"
         else
             print_error "Failed to install .zprofile!"
         fi
     fi
 
-    if [[ "$PLATFORM" == "mac" && -f "$DOTFILES_DIR/.zprofile_mac" ]]; then
-        if ln -sf "$DOTFILES_DIR/.zprofile_mac" "$HOME/.zprofile_mac"; then
+    if [[ "$PLATFORM" == "mac" && -f "$DOTFILES_DIR/zsh/.zprofile_mac" ]]; then
+        if ln -sf "$DOTFILES_DIR/zsh/.zprofile_mac" "$HOME/.zprofile_mac"; then
             print_success ".zprofile_mac installed!"
         else
             print_error "Failed to install .zprofile_mac!"
         fi
     fi
 
-    if [[ "$PLATFORM" == "linux" && -f "$DOTFILES_DIR/.zprofile_linux" ]]; then
-        if ln -sf "$DOTFILES_DIR/.zprofile_linux" "$HOME/.zprofile_linux"; then
+    if [[ "$PLATFORM" == "linux" && -f "$DOTFILES_DIR/zsh/.zprofile_linux" ]]; then
+        if ln -sf "$DOTFILES_DIR/zsh/.zprofile_linux" "$HOME/.zprofile_linux"; then
             print_success ".zprofile_linux installed!"
         else
             print_error "Failed to install .zprofile_linux!"
         fi
     fi
 
-    if [[ -f "$DOTFILES_DIR/.zsh_aliases" ]]; then
+    if [[ -f "$DOTFILES_DIR/zsh/.zsh_aliases" ]]; then
         print_banner "Installing Zsh Aliases"
 
-        if ln -sf "$DOTFILES_DIR/.zsh_aliases" "$HOME/.zsh_aliases"; then
+        if ln -sf "$DOTFILES_DIR/zsh/.zsh_aliases" "$HOME/.zsh_aliases"; then
             print_success ".zsh_aliases installed!"
         else
             print_error "Failed to install .zsh_aliases!"
         fi
     fi
 
-    if [[ "$PLATFORM" == "mac" && -f "$DOTFILES_DIR/.zsh_aliases_mac" ]]; then
-        if ln -sf "$DOTFILES_DIR/.zsh_aliases_mac" "$HOME/.zsh_aliases_mac"; then
+    if [[ "$PLATFORM" == "mac" && -f "$DOTFILES_DIR/zsh/.zsh_aliases_mac" ]]; then
+        if ln -sf "$DOTFILES_DIR/zsh/.zsh_aliases_mac" "$HOME/.zsh_aliases_mac"; then
             print_success ".zsh_aliases_mac installed!"
         else
             print_error "Failed to install .zsh_aliases_mac!"
         fi
     fi
 
-    if [[ "$PLATFORM" == "linux" && -f "$DOTFILES_DIR/.zsh_aliases_linux" ]]; then
-        if ln -sf "$DOTFILES_DIR/.zsh_aliases_linux" "$HOME/.zsh_aliases_linux"; then
+    if [[ "$PLATFORM" == "linux" && -f "$DOTFILES_DIR/zsh/.zsh_aliases_linux" ]]; then
+        if ln -sf "$DOTFILES_DIR/zsh/.zsh_aliases_linux" "$HOME/.zsh_aliases_linux"; then
             print_success ".zsh_aliases_linux installed!"
         else
             print_error "Failed to install .zsh_aliases_linux!"
@@ -194,10 +194,10 @@ function install_zsh_configs() {
 }
 
 function install_starship_config() {
-    if [[ -f "$DOTFILES_DIR/starship.toml" ]]; then
+    if [[ -f "$DOTFILES_DIR/starship/starship.toml" ]]; then
         print_banner "Installing Starship Configuration"
 
-        if ln -sf "$DOTFILES_DIR/starship.toml" "$CONFIG_DIR/starship.toml"; then
+        if ln -sf "$DOTFILES_DIR/starship/starship.toml" "$CONFIG_DIR/starship.toml"; then
             print_success "starship.toml installed!"
         else
             print_error "Failed to install starship.toml!"
@@ -206,26 +206,26 @@ function install_starship_config() {
 }
 
 function install_ghostty_config() {
-    if [[ -f "$DOTFILES_DIR/ghostty.config" ]]; then
+    if [[ -f "$DOTFILES_DIR/ghostty/config" ]]; then
         print_banner "Installing Ghostty Configuration"
 
         mkdir -p "$CONFIG_DIR/ghostty" || return 1
 
-        if ln -sf "$DOTFILES_DIR/ghostty.config" "$CONFIG_DIR/ghostty/config"; then
-            print_success "ghostty.config installed!"
+        if ln -sf "$DOTFILES_DIR/ghostty/config" "$CONFIG_DIR/ghostty/config"; then
+            print_success "Ghostty config installed!"
         else
-            print_error "Failed to install ghostty.config!"
+            print_error "Failed to install Ghostty config!"
         fi
     fi
 }
 
 function install_opencode_config() {
-    if [[ -f "$DOTFILES_DIR/opencode.jsonc" ]]; then
+    if [[ -f "$DOTFILES_DIR/opencode/opencode.jsonc" ]]; then
         print_banner "Installing Opencode Configuration"
 
         mkdir -p "$CONFIG_DIR/opencode" || return 1
 
-        if ln -sf "$DOTFILES_DIR/opencode.jsonc" "$CONFIG_DIR/opencode/opencode.jsonc"; then
+        if ln -sf "$DOTFILES_DIR/opencode/opencode.jsonc" "$CONFIG_DIR/opencode/opencode.jsonc"; then
             print_success "opencode.jsonc installed!"
         else
             print_error "Failed to install opencode.jsonc!"
@@ -248,15 +248,15 @@ function install_herdr_config() {
 }
 
 function install_lazygit_config() {
-    if [[ -f "$DOTFILES_DIR/config.yml" ]]; then
+    if [[ -f "$DOTFILES_DIR/lazygit/config.yml" ]]; then
         print_banner "Installing Lazygit Configuration"
 
         mkdir -p "$CONFIG_DIR/lazygit" || return 1
 
-        if ln -sf "$DOTFILES_DIR/config.yml" "$CONFIG_DIR/lazygit/config.yml"; then
-            print_success "config.yml installed to ~/.config/lazygit/"
+        if ln -sf "$DOTFILES_DIR/lazygit/config.yml" "$CONFIG_DIR/lazygit/config.yml"; then
+            print_success "lazygit config installed to ~/.config/lazygit/"
         else
-            print_error "Failed to install config.yml to ~/.config/lazygit/!"
+            print_error "Failed to install lazygit config to ~/.config/lazygit/!"
         fi
 
         if [[ "$PLATFORM" == "mac" ]]; then
@@ -264,25 +264,25 @@ function install_lazygit_config() {
 
             mkdir -p "$mac_lazygit_dir" || return 1
 
-            if ln -sf "$DOTFILES_DIR/config.yml" "$mac_lazygit_dir/config.yml"; then
-                print_success "config.yml installed to ~/Library/Application Support/lazygit/"
+            if ln -sf "$DOTFILES_DIR/lazygit/config.yml" "$mac_lazygit_dir/config.yml"; then
+                print_success "lazygit config installed to ~/Library/Application Support/lazygit/"
             else
-                print_error "Failed to install config.yml to ~/Library/Application Support/lazygit/!"
+                print_error "Failed to install lazygit config to ~/Library/Application Support/lazygit/!"
             fi
         fi
     fi
 }
 
 function install_lazydocker_config() {
-    if [[ -f "$DOTFILES_DIR/lazydocker.yml" ]]; then
+    if [[ -f "$DOTFILES_DIR/lazydocker/config.yml" ]]; then
         print_banner "Installing Lazydocker Configuration"
 
         mkdir -p "$CONFIG_DIR/lazydocker" || return 1
 
-        if ln -sf "$DOTFILES_DIR/lazydocker.yml" "$CONFIG_DIR/lazydocker/config.yml"; then
-            print_success "lazydocker.yml installed to ~/.config/lazydocker/"
+        if ln -sf "$DOTFILES_DIR/lazydocker/config.yml" "$CONFIG_DIR/lazydocker/config.yml"; then
+            print_success "lazydocker config installed to ~/.config/lazydocker/"
         else
-            print_error "Failed to install lazydocker.yml to ~/.config/lazydocker/!"
+            print_error "Failed to install lazydocker config to ~/.config/lazydocker/!"
         fi
 
         if [[ "$PLATFORM" == "mac" ]]; then
@@ -290,10 +290,10 @@ function install_lazydocker_config() {
 
             mkdir -p "$mac_lazydocker_dir" || return 1
 
-            if ln -sf "$DOTFILES_DIR/lazydocker.yml" "$mac_lazydocker_dir/config.yml"; then
-                print_success "lazydocker.yml installed to ~/Library/Application Support/lazydocker/"
+            if ln -sf "$DOTFILES_DIR/lazydocker/config.yml" "$mac_lazydocker_dir/config.yml"; then
+                print_success "lazydocker config installed to ~/Library/Application Support/lazydocker/"
             else
-                print_error "Failed to install lazydocker.yml to ~/Library/Application Support/lazydocker/!"
+                print_error "Failed to install lazydocker config to ~/Library/Application Support/lazydocker/!"
             fi
         fi
     fi
@@ -302,10 +302,10 @@ function install_lazydocker_config() {
 function install_tmux_config() {
     local tpm_dir="$HOME/.tmux/plugins/tpm"
 
-    if [[ -f "$DOTFILES_DIR/.tmux.conf" ]]; then
+    if [[ -f "$DOTFILES_DIR/tmux/.tmux.conf" ]]; then
         print_banner "Installing Tmux Configuration"
 
-        if ln -sf "$DOTFILES_DIR/.tmux.conf" "$HOME/.tmux.conf"; then
+        if ln -sf "$DOTFILES_DIR/tmux/.tmux.conf" "$HOME/.tmux.conf"; then
             print_success ".tmux.conf installed!"
         else
             print_error "Failed to install .tmux.conf!"
@@ -335,7 +335,7 @@ function install_neovim_config() {
             rm -rf "$CONFIG_DIR/nvim"
         fi
 
-        if ln -sf "$DOTFILES_DIR/neovim" "$CONFIG_DIR/nvim"; then
+        if ln -sfn "$DOTFILES_DIR/neovim" "$CONFIG_DIR/nvim"; then
             print_success "Neovim configuration installed"
         else
             print_error "Failed to install Neovim configuration"

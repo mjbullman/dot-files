@@ -9,7 +9,7 @@
 gui:
   border: "rounded"
   theme:
-    # Catppuccin Mocha — mirrors ~/.dotfiles/config.yml (lazygit)
+    # Catppuccin Mocha — mirrors ~/.dotfiles/lazygit/config.yml
     activeBorderColor:
       - "#fab387"
       - "bold"

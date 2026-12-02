@@ -4,14 +4,14 @@ Guidance for Claude Code working in this repository.
 
 ## Repository Overview
 
-Personal dotfiles for a macOS/Unix development environment: Neovim (lazy.nvim), Herdr TUI (`herdr/`, [docs](https://herdr.dev/tui/docs/)), Tmux, Zsh (Oh My Zsh + Starship), Ghostty, plus lazygit (`config.yml`), lazydocker and opencode configs. Everything uses the Catppuccin Mocha theme — match it when adding anything with colours.
+Personal dotfiles for a macOS/Unix development environment: Neovim (lazy.nvim), Herdr TUI (`herdr/`, [docs](https://herdr.dev/tui/docs/)), Tmux, Zsh (Oh My Zsh + Starship), Ghostty, plus lazygit, lazydocker and opencode configs. Each tool has its own top-level folder; the installer symlinks the files inside into `$HOME` or `~/.config`. Everything uses the Catppuccin Mocha theme — match it when adding anything with colours.
 
 Layout is discoverable by listing directories; only the non-obvious parts are documented below.
 
 ## Installation
 
 `scripts/install_dotfiles.sh` detects macOS vs Linux, clones to `~/.dotfiles`, symlinks into `$HOME`, and installs dependencies (Oh My Zsh, TPM). Shared bash helpers live in `scripts/utils/`.
-**Git config**: personal name/email live in `~/.gitconfig.local`, which is **not committed**. The tracked `.gitconfig` pulls it in via `[include]`. The install script creates it by prompting on first run — never hardcode identity into `.gitconfig`.
+**Git config**: personal name/email live in `~/.gitconfig.local`, which is **not committed**. The tracked `git/.gitconfig` pulls it in via `[include]`. The install script creates it by prompting on first run — never hardcode identity into `git/.gitconfig`.
 
 `scripts/dev_env.sh` creates or re-attaches the `MJBDotFiles` Herdr session with nvim/claude/lazygit tabs. A stopped session is deleted and rebuilt, because Herdr restores the layout but not the programs.
 
@@ -72,14 +72,13 @@ Buffer cycling must use `BufferLineCycleNext` / `BufferLineCyclePrev`, not `:bne
 
 ## Tmux
 
-`.tmux.conf`. Prefix is `Ctrl+A`; reload with `Ctrl+A` then `r`. Splits `|` and `-`, vim-style resize with `h/j/k/l`, base index 1, status bar at top.
+`tmux/.tmux.conf`. Prefix is `Ctrl+A`; reload with `Ctrl+A` then `r`. Splits `|` and `-`, vim-style resize with `h/j/k/l`, base index 1, status bar at top.
 
 - `allow-passthrough on` is **required** for snacks.image to draw through tmux into Ghostty.
 - vim-tmux-navigator is **commented out**, so `Ctrl+h/j/k/l` does not cross between tmux panes and Neovim splits. The matching Neovim plugin has been removed entirely.
 
 ## Zsh
 
-`.zshrc` — Oh My Zsh (git, zsh-syntax-highlighting, zsh-autosuggestions), Starship prompt (`starship.toml`), aliases in `.zsh_aliases`.
+`zsh/.zshrc` — Oh My Zsh (git, zsh-syntax-highlighting, zsh-autosuggestions), Starship prompt (`starship/starship.toml`), aliases in `zsh/.zsh_aliases` (plus `_mac` / `_linux` variants).
 
 - Fastfetch runs on startup only at `$SHLVL -eq 1`, so it stays out of nested shells.
-- `.p10k.zsh` is legacy — Starship is the active prompt.
