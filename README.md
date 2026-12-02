@@ -33,7 +33,7 @@
 | | Tool | Role | Config |
 | :-: | --- | --- | --- |
 | <img src="https://img.shields.io/badge/-1e1e2e?style=flat-square&logo=neovim&logoColor=a6e3a1" height="20"/> | [Neovim](https://neovim.io/) | Editor: lazy.nvim, built-in LSP, Blink completion | `neovim/` |
-| 🪟 | Herdr | Multiplexer behind the dev environment | `herdr/` `herdr-app/` |
+| 🪟 | [Herdr](https://herdr.dev/tui/docs/) | Multiplexer behind the dev environment | `herdr/` |
 | <img src="https://img.shields.io/badge/-1e1e2e?style=flat-square&logo=tmux&logoColor=a6e3a1" height="20"/> | [Tmux](https://github.com/tmux/tmux/wiki) | Multiplexer, `Ctrl+A` prefix, TPM plugins | `.tmux.conf` |
 | 👻 | [Ghostty](https://ghostty.org/) | Terminal | `ghostty.config` |
 | <img src="https://img.shields.io/badge/-1e1e2e?style=flat-square&logo=zsh&logoColor=f5c2e7" height="20"/> | Zsh + [Oh My Zsh](https://ohmyz.sh/) | Shell, with per-OS profiles and aliases | `.zshrc` `.zprofile*` `.zsh_aliases*` |
@@ -47,12 +47,16 @@
 
 ## 📦 Install
 
+Install the tools you want from the stack first: the installer links their configs but does not install the tools themselves.
+
 ```bash
 git clone https://github.com/mjbullman/dot-files.git ~/.dotfiles
 ~/.dotfiles/scripts/install_dotfiles.sh
 ```
 
-The installer detects macOS or Linux, symlinks every config into place, and installs Oh My Zsh (with its plugins) and TPM. Because everything is a symlink, changes you make through the tools land straight back in this repo.
+The installer detects macOS or Linux, symlinks the configs into place, and installs Oh My Zsh (with its plugins) and TPM. Because the configs are symlinks, changes you make through the tools land straight back in this repo. It expects the repo at `~/.dotfiles`.
+
+If Claude Code is installed, it also clones my private Claude Code config and runs its installer. Without access, that step is skipped.
 
 > [!NOTE]
 > On first run it asks for your Git name and email and writes them to `~/.gitconfig.local`, which is never committed.
@@ -64,17 +68,18 @@ The installer detects macOS or Linux, symlinks every config into place, and inst
 
 ## 💻 Dev Environment
 
+A ready-made workspace for editing these dotfiles. Needs Herdr, `jq`, Neovim, Claude Code and lazygit.
+
 ```bash
-cd ~/code/some-project
-~/.dotfiles/scripts/dev_env.sh
+cd ~/.dotfiles && scripts/dev_env.sh
 ```
 
-Builds a Herdr session named `MJBDotFiles` in the current directory, with one tab each for:
+Opens a Herdr session named `MJBDotFiles`, with one tab each for:
 
 &nbsp;&nbsp;**Neovim** &nbsp;·&nbsp; **Claude Code** &nbsp;·&nbsp; **lazygit**
 
 > [!TIP]
-> If the session is already running, the script re-attaches to it, whichever directory you run it from.
+> Run it again to re-attach to the running session.
 
 &nbsp;
 
@@ -90,7 +95,7 @@ Builds a Herdr session named `MJBDotFiles` in the current directory, with one ta
 │       ├── plugins/          plugin specs
 │       ├── config/           plugin setup
 │       └── disabled/         parked plugins
-├── herdr/  herdr-app/      → ~/.config/herdr*
+├── herdr/                  → ~/.config/herdr
 ├── scripts/
 │   ├── install_dotfiles.sh
 │   └── dev_env.sh

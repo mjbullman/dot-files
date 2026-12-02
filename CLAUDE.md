@@ -4,7 +4,7 @@ Guidance for Claude Code working in this repository.
 
 ## Repository Overview
 
-Personal dotfiles for a macOS/Unix development environment: Neovim (lazy.nvim), Herdr (`herdr/`, `herdr-app/`), Tmux, Zsh (Oh My Zsh + Starship), Ghostty, plus lazygit (`config.yml`), lazydocker and opencode configs. Everything uses the Catppuccin Mocha theme — match it when adding anything with colours.
+Personal dotfiles for a macOS/Unix development environment: Neovim (lazy.nvim), Herdr TUI (`herdr/`, [docs](https://herdr.dev/tui/docs/)), Tmux, Zsh (Oh My Zsh + Starship), Ghostty, plus lazygit (`config.yml`), lazydocker and opencode configs. Everything uses the Catppuccin Mocha theme — match it when adding anything with colours.
 
 Layout is discoverable by listing directories; only the non-obvious parts are documented below.
 

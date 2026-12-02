@@ -245,20 +245,6 @@ function install_herdr_config() {
             print_error "Failed to install herdr/config.toml!"
         fi
     fi
-
-    # Link files, not the folder: ~/.config/herdr-app also holds sockets, data and logs
-    if [[ -d "$DOTFILES_DIR/herdr-app" ]]; then
-        print_banner "Installing Herdr App Configuration"
-
-        mkdir -p "$CONFIG_DIR/herdr-app/themes" || return 1
-
-        if ln -sf "$DOTFILES_DIR/herdr-app/settings.json" "$CONFIG_DIR/herdr-app/settings.json" &&
-            ln -sf "$DOTFILES_DIR/herdr-app/themes/catppuccin-mocha.json" "$CONFIG_DIR/herdr-app/themes/catppuccin-mocha.json"; then
-            print_success "herdr-app settings and theme installed!"
-        else
-            print_error "Failed to install herdr-app settings and theme!"
-        fi
-    fi
 }
 
 function install_lazygit_config() {
