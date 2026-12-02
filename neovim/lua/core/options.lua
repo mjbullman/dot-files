@@ -100,6 +100,12 @@ vim.opt.cmdheight = 0
 -- lualine already shows the mode.
 vim.opt.showmode = false
 
+-- disable remote-plugin providers.
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 
 -- -----------------------------
 -- highlight yanked text

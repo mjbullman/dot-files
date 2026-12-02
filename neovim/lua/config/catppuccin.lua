@@ -129,20 +129,29 @@ require('catppuccin').setup({
         }
     end,
     default_integrations = true,
-    auto_integrations = true,
+    -- explicit list: auto-detection calls vim.pack.get(), which recreates an
+    -- empty site/pack/core and trips lazy's and vim.pack's health checks
+    auto_integrations = false,
     integrations = {
-        cmp = true,
-        notify = false,
-        gitsigns = true,
-        nvimtree = true,
-        neotree = true,
-        lsp_trouble = true,
+        blink_cmp = { enabled = true, style = 'bordered' },
         bufferline = { enabled = false },
+        dap = true,
+        dap_ui = true,
+        diffview = true,
+        flash = true,
+        gitsigns = true,
+        grug_far = true,
+        lsp_trouble = true,
+        mason = true,
+        neotest = true,
+        neotree = true,
+        notify = false,
+        nvim_surround = true,
+        render_markdown = true,
+        snacks = true,
+        telescope = true,
         treesitter = true,
-        mini = {
-            enabled = true,
-            indentscope_color = '',
-        },
+        which_key = true,
     },
 })
 
