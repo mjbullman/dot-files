@@ -9,7 +9,7 @@
 #   - Powerlevel10k prompt with instant prompt support                        #
 #   - Oh My Zsh framework with selected plugins                               #
 #   - Syntax highlighting and autosuggestions                                 #
-#   - Custom system info display using Neofetch                               #
+#   - Custom system info display using Fastfetch                              #
 #   - Prepared for further hardware/network info enhancements                 #
 #                                                                             #
 # Plugin Set:                                                                 #

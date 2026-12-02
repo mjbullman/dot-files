@@ -343,22 +343,6 @@ function install_neovim_config() {
     fi
 }
 
-function install_neofetch_config() {
-    local neofetch_dir="$CONFIG_DIR/neofetch"
-
-    if [[ -f "$DOTFILES_DIR/neofetch.conf" ]]; then
-        print_banner "Installing NeoFetch Configuration"
-
-        mkdir -p "$neofetch_dir" || return 1
-
-        if ln -sf "$DOTFILES_DIR/neofetch.conf" "$neofetch_dir/neofetch.conf"; then
-            print_success "neofetch.conf installed"
-        else
-            print_error "Failed to install neofetch.conf"
-        fi
-    fi
-}
-
 function install_claude_config() {
     # Claude Code config lives in a private repo; clone it and run its own installer.
     # The installer remembers each machine's profile; set CLAUDE_PROFILE only to choose
@@ -425,7 +409,6 @@ main() {
     install_starship_config
     install_tmux_config
     install_neovim_config
-    install_neofetch_config
     install_opencode_config
     install_herdr_config
     install_lazygit_config
