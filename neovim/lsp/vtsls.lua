@@ -50,13 +50,21 @@ return {
             },
         },
         typescript = {
-            referencesCodeLens = { enabled = true, showOnAllFunctions = true },
+            referencesCodeLens = { enabled = true, showOnAllFunctions = false },
             implementationsCodeLens = { enabled = true },
             suggest = {
                 completeFunctionCalls = true,
             },
             updateImportsOnFileMove = {
                 enabled = 'always',
+            },
+            inlayHints = {
+                parameterNames = { enabled = 'literals' },
+                variableTypes = { enabled = true, suppressWhenTypeMatchesName = true },
+                functionLikeReturnTypes = { enabled = true },
+                propertyDeclarationTypes = { enabled = true },
+                enumMemberValues = { enabled = true },
+                parameterTypes = { enabled = false },
             },
             preferences = {
                 includeCompletionsForModuleExports = true,
@@ -67,13 +75,21 @@ return {
             },
         },
         javascript = {
-            referencesCodeLens = { enabled = true, showOnAllFunctions = true },
+            referencesCodeLens = { enabled = true, showOnAllFunctions = false },
             implementationsCodeLens = { enabled = true },
             suggest = {
                 completeFunctionCalls = true,
             },
             updateImportsOnFileMove = {
                 enabled = 'always',
+            },
+            inlayHints = {
+                parameterNames = { enabled = 'literals' },
+                variableTypes = { enabled = true, suppressWhenTypeMatchesName = true },
+                functionLikeReturnTypes = { enabled = true },
+                propertyDeclarationTypes = { enabled = true },
+                enumMemberValues = { enabled = true },
+                parameterTypes = { enabled = false },
             },
             preferences = {
                 includeCompletionsForModuleExports = true,
@@ -84,9 +100,4 @@ return {
             },
         },
     },
-    on_attach = function(client)
-        if vim.bo.filetype == 'vue' then
-            client.server_capabilities.semanticTokensProvider = nil
-        end
-    end,
 }

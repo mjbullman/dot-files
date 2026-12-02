@@ -73,9 +73,11 @@ vim.keymap.set('n', '<leader>th', function()
 end, { desc = 'Toggle inlay hints' })
 
 -- LSP management
-vim.keymap.set('n', '<leader>li', '<cmd>LspInfo<cr>', { desc = 'LSP Info' })
-vim.keymap.set('n', '<leader>ll', '<cmd>LspLog<cr>', { desc = 'LSP Log' })
-vim.keymap.set('n', '<leader>lr', '<cmd>LspRestart<cr>', { desc = 'LSP Restart' })
+vim.keymap.set('n', '<leader>li', '<cmd>checkhealth vim.lsp<cr>', { desc = 'LSP Info' })
+vim.keymap.set('n', '<leader>ll', function()
+    vim.cmd.tabnew(vim.lsp.log.get_filename())
+end, { desc = 'LSP Log' })
+vim.keymap.set('n', '<leader>lr', '<cmd>lsp restart<cr>', { desc = 'LSP Restart' })
 
 -- code lens (native; only servers that advertise codeLensProvider)
 vim.lsp.codelens.enable(true)
