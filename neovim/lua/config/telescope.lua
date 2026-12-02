@@ -10,6 +10,7 @@ local file_ignore_patterns = {
     'node_modules',
     '%.git/',
     '%.venv',
+    'openspec/',
 }
 
 require('telescope').setup({
