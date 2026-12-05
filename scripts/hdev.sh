@@ -45,20 +45,56 @@ function start_session() {
 
     [[ "${status}" == running ]] && return 0
 
-    # a stopped session restores its layout but not its programs, so rebuild it
-    if [[ "${status}" == stopped ]]; then
-        herdr session delete "${SESSION}" >/dev/null
-    fi
-
     echo "Starting herdr session ${SESSION}..."
     nohup herdr --session "${SESSION}" server >/dev/null 2>&1 &
 
     for _ in {1..50}; do
-        [[ "$(session_status)" == running ]] && return 0
+        if [[ "$(session_status)" == running ]]; then
+            [[ "${status}" == stopped ]] && restore_programs
+            return 0
+        fi
         sleep 0.1
     done
 
     die "herdr session ${SESSION} did not start"
+}
+
+# The command a tab with this label runs; fails for a tab hdev didn't make.
+function tab_command() {
+    local spec
+    for spec in "${TABS[@]}"; do
+        [[ "${spec%%=*}" == "$1" ]] && { echo "${spec#*=}"; return 0; }
+    done
+    return 1
+}
+
+# A stopped session (e.g. after a reboot) comes back with its layout, and herdr
+# resumes each Claude tab from its saved session. Every other tab is a bare shell,
+# so start its program again. Tabs hdev didn't make are left alone.
+function restore_programs() {
+    local tab label pane cmd
+
+    echo "Restoring programs in ${SESSION}..."
+    while read -r tab label <&3; do
+        cmd="$(tab_command "${label}")" || continue
+        pane="$(hd pane list | jq -r --arg tab "${tab}" '[.result.panes[] | select(.tab_id == $tab)][0].pane_id')"
+        # herdr resumes a Claude tab that has a saved session; start one only if it hasn't
+        if [[ "${label}" == claude ]] \
+            && [[ "$(hd pane get "${pane}" | jq '.result.pane.agent_session != null')" == true ]]; then
+            continue
+        fi
+        wait_for_pane "${pane}" && hd pane run "${pane}" "${cmd}" >/dev/null
+    done 3< <(hd tab list | jq -r '.result.tabs[] | "\(.tab_id) \(.label)"')
+}
+
+# A restored pane's shell starts a moment after the server does.
+function wait_for_pane() {
+    for _ in {1..50}; do
+        hd pane process-info --pane "$1" >/dev/null 2>&1 && return 0
+        sleep 0.1
+    done
+    echo "hdev: pane $1 did not come back; skipped" >&2
+    return 1
 }
 
 function workspace_id() {
