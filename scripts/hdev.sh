@@ -90,6 +90,19 @@ function create_workspace() {
     hd tab focus "${first_tab}" >/dev/null
 }
 
+# Title-cased name for the sidebar. The remote's repo name keeps word breaks a folder
+# often drops (claude-code vs ~/.claudecode): claude-code -> Claude Code, TravelMap -> Travel Map.
+function workspace_label() {
+    local dir="$1" name
+
+    name="$(git -C "${dir}" remote get-url origin 2>/dev/null || true)"
+    name="$(basename "${name:-${dir}}" .git)"
+    name="${name#.}"
+
+    sed -E 's/([a-z0-9])([A-Z])/\1 \2/g; s/[-_.]+/ /g' <<<"${name}" \
+        | awk '{ for (i = 1; i <= NF; i++) $i = toupper(substr($i, 1, 1)) substr($i, 2) } 1'
+}
+
 function main() {
     local tool dir label
 
@@ -104,7 +117,7 @@ function main() {
     done
 
     dir="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-    label="$(basename "${dir}")"
+    label="$(workspace_label "${dir}")"
 
     inside_herdr || start_session
     [[ -n "$(workspace_id "${label}")" ]] || create_workspace "${label}" "${dir}"
