@@ -167,6 +167,9 @@ case "$(uname -s)" in
 esac
 
 # Init fnm (Fast Node Manager). Placed late so its shim precedes Homebrew's node on PATH.
+# On Linux fnm lives in ~/.local/share/fnm; add it here too, since non-login shells
+# (herdr panes) never read .zprofile_linux.
+[[ -d "$HOME/.local/share/fnm" ]] && export PATH="$HOME/.local/share/fnm:$PATH"
 if command -v fnm &>/dev/null; then
   eval "$(fnm env --use-on-cd)"
 fi
