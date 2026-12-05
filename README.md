@@ -68,13 +68,13 @@ If Claude Code is installed, it also clones my private Claude Code config and ru
 
 ## 💻 Dev Environment
 
-A ready-made workspace for editing these dotfiles. Needs Herdr, `jq`, Neovim, Claude Code and lazygit.
+A ready-made workspace for any repo. Needs Herdr, `jq`, Neovim, Claude Code and lazygit.
 
 ```bash
-cd ~/.dotfiles && scripts/dev_env.sh
+cd ~/some-repo && hdev
 ```
 
-Opens a Herdr session named `MJBDotFiles`, with one tab each for:
+Opens the repo as a workspace in a Herdr session named `Personal`, with one tab each for:
 
 &nbsp;&nbsp;**Neovim** &nbsp;·&nbsp; **Claude Code** &nbsp;·&nbsp; **lazygit**
 
@@ -106,7 +106,7 @@ Opens a Herdr session named `MJBDotFiles`, with one tab each for:
 ├── opencode/               → ~/.config/opencode
 └── scripts/
     ├── install_dotfiles.sh
-    └── dev_env.sh
+    └── hdev.sh             → ~/.local/bin/hdev
 ```
 
 &nbsp;

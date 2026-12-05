@@ -13,7 +13,7 @@ Layout is discoverable by listing directories; only the non-obvious parts are do
 `scripts/install_dotfiles.sh` detects macOS vs Linux, clones to `~/.dotfiles`, symlinks into `$HOME`, and installs dependencies (Oh My Zsh, TPM). Shared bash helpers live in `scripts/utils/`.
 **Git config**: personal name/email live in `~/.gitconfig.local`, which is **not committed**. The tracked `git/.gitconfig` pulls it in via `[include]`. The install script creates it by prompting on first run — never hardcode identity into `git/.gitconfig`.
 
-`scripts/dev_env.sh` creates or re-attaches the `MJBDotFiles` Herdr session with nvim/claude/lazygit tabs. A stopped session is deleted and rebuilt, because Herdr restores the layout but not the programs.
+`scripts/hdev.sh` (installed as `~/.local/bin/hdev`) opens the current repo as a Herdr workspace with nvim/claude/lazygit tabs, in the `Personal` session or, inside Herdr, the current one. A stopped session is deleted and rebuilt, because Herdr restores the layout but not the programs. This repo is public: keep employer names, work repos and infrastructure details out of it and every other tracked file; work launchers live in a private repo.
 
 ## Neovim
 

@@ -244,6 +244,14 @@ function install_herdr_config() {
         else
             print_error "Failed to install herdr/config.toml!"
         fi
+
+        mkdir -p "$HOME/.local/bin" || return 1
+
+        if ln -sf "$DOTFILES_DIR/scripts/hdev.sh" "$HOME/.local/bin/hdev"; then
+            print_success "hdev installed to ~/.local/bin!"
+        else
+            print_error "Failed to install hdev!"
+        fi
     fi
 }
 
