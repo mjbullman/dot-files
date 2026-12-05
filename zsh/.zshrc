@@ -105,6 +105,21 @@ plugins=(
 )
 
 [[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
+
+# Herdr: generate its zsh completion and Claude skill from the installed binary,
+# and regenerate both whenever `herdr update` replaces it (binary newer than file).
+if (( $+commands[herdr] )); then
+    _herdr_gen() {  # <file> <command...>
+        local file="$1"; shift
+        [[ -s "$file" && ! "$commands[herdr]" -nt "$file" ]] && return
+        mkdir -p "${file:h}" && "$@" >| "$file.tmp" && mv "$file.tmp" "$file"
+    }
+    _herdr_gen "$HOME/.zfunc/_herdr" herdr completion zsh
+    [[ -d "$HOME/.claude" ]] && _herdr_gen "$HOME/.claude/skills/herdr/SKILL.md" herdr --skill
+    unfunction _herdr_gen
+    fpath=("$HOME/.zfunc" $fpath)
+fi
+
 zstyle ':completion:*' use-cache yes
 [[ -f "$ZSH/oh-my-zsh.sh" ]] && source $ZSH/oh-my-zsh.sh
 
