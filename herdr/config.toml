@@ -35,7 +35,7 @@ width = "90%"
 height = "90%"
 
 [ui]
-accent = "#fab387"                          # Catppuccin peach, matches the app theme
+accent = "#fab387"                        # Catppuccin peach, matches the app theme
 status_indicators = "symbols"               # glyphs, not colour-only dots
 prompt_new_tab_name = false                 # open tabs immediately, like tmux new-window
 tab_bar_right = [{ type = "hostname" }, { type = "datetime", format = "%a %d %b %H:%M" }]
