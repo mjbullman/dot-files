@@ -56,8 +56,6 @@ git clone https://github.com/mjbullman/dot-files.git ~/.dotfiles
 
 The installer detects macOS or Linux, symlinks the configs into place, and installs Oh My Zsh (with its plugins) and TPM. Because the configs are symlinks, changes you make through the tools land straight back in this repo. It expects the repo at `~/.dotfiles`.
 
-If Claude Code is installed, it also clones my private Claude Code config and runs its installer. Without access, that step is skipped.
-
 > [!NOTE]
 > On first run it asks for your Git name and email and writes them to `~/.gitconfig.local`, which is never committed.
 
