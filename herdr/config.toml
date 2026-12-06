@@ -48,8 +48,8 @@ window_title = "{workspace} · {tab}"         # Ghostty title without the long h
 tab_bar_right = [
   # battery, uptime, date: echoes the old tmux catppuccin status bar (Nerd Font icons)
   # commands work on macOS and Linux; battery prints nothing on machines without one
-  { type = "command", command = '''if command -v pmset >/dev/null; then printf ' %s' "$(pmset -g batt | grep -Eo '[0-9]+%')"; elif [ -r /sys/class/power_supply/BAT0/capacity ]; then printf ' %s%%' "$(cat /sys/class/power_supply/BAT0/capacity)"; fi''', interval_seconds = 60 },
-  { type = "command", command = '''if [ -r /proc/uptime ]; then s=$(cut -d. -f1 /proc/uptime); else b=$(sysctl -n kern.boottime | sed -E 's/^[^0-9]*([0-9]+).*/\1/'); s=$(( $(date +%s) - b )); fi; d=$((s/86400)); h=$((s%86400/3600)); m=$((s%3600/60)); if [ $d -gt 0 ]; then printf ' up %dd %dh' $d $h; else printf ' up %dh %dm' $h $m; fi''', interval_seconds = 60 },
+  { type = "command", command = '''if command -v pmset >/dev/null; then printf ' %s' "$(pmset -g batt | grep -Eo '[0-9]+%')"; elif [ -r /sys/class/power_supply/BAT0/capacity ]; then printf ' %s%%' "$(cat /sys/class/power_supply/BAT0/capacity)"; fi''', interval_seconds = 60, timeout_seconds = 2 },
+  { type = "command", command = '''if [ -r /proc/uptime ]; then s=$(cut -d. -f1 /proc/uptime); else b=$(sysctl -n kern.boottime | sed -E 's/^[^0-9]*([0-9]+).*/\1/'); s=$(( $(date +%s) - b )); fi; d=$((s/86400)); h=$((s%86400/3600)); m=$((s%3600/60)); if [ $d -gt 0 ]; then printf ' up %dd %dh' $d $h; else printf ' up %dh %dm' $h $m; fi''', interval_seconds = 60, timeout_seconds = 2 },
   { type = "datetime", format = " %a %d %b %H:%M" },
 ]
 
