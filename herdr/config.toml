@@ -8,7 +8,7 @@ name = "catppuccin"
 
 [theme.custom]
 active_row_bg = "#3b3d4f"                   # between Catppuccin surface0 and surface1: calm grey active row
-subtext0 = "#fab387"                        # theme-wide secondary text in peach
+text = "#fab387"                             # main UI text (machine headings) in peach: top of the colour hierarchy
 
 [ui.toast]
 delivery = "herdr"
@@ -44,6 +44,7 @@ sidebar_width = 32                          # roomier sidebar (default 26)
 status_indicators = "symbols"               # glyphs, not colour-only dots
 show_agent_labels_on_pane_borders = true    # agent names on split pane borders
 prompt_new_tab_name = false                 # open tabs immediately, like tmux new-window
+window_title = "{workspace} · {tab}"         # Ghostty title without the long hostname
 tab_bar_right = [
   # battery, uptime, date: echoes the old tmux catppuccin status bar (Nerd Font icons)
   # commands work on macOS and Linux; battery prints nothing on machines without one
@@ -55,17 +56,15 @@ tab_bar_right = [
 # Sidebar text: names in Catppuccin peach as the accent, secondary text light and not dimmed
 [ui.sidebar.spaces]
 rows = [
-  [{ token = "state_icon" }, { token = "workspace", fg = "#fab387", bold = true }],
-  [{ token = "branch" }, { token = "git_status" }],
+  [{ token = "state_icon" }, { token = "workspace", fg = "#89b4fa", bold = true }],
+  [{ token = "branch", fg = "#a6adc8", dim = false }, { token = "git_status" }],  # third level: grey, fixed so the active row does not recolour it
 ]
 
 [ui.sidebar.agents]
 rows = [
-  [{ token = "state_icon" },
-   { token = "machine", fg = "#cdd6f4", dim = false },
-   { token = "workspace", fg = "#cdd6f4", dim = false },
-   { token = "tab", fg = "#cdd6f4", dim = false }],
-  [{ token = "agent", fg = "#fab387", dim = false, bold = true }],
+  [{ token = "state_icon" }, { token = "machine", fg = "#fab387", bold = true, dim = false }, { token = "state_text" }],
+  [{ token = "workspace", fg = "#89b4fa", bold = true, dim = false }],
+  [{ token = "agent", fg = "#a6adc8", dim = false }],
 ]
 
 [experimental]
