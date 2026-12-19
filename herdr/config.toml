@@ -31,6 +31,14 @@ width = "90%"
 height = "90%"
 
 [[keys.command]]
+key = "prefix+ctrl+f"                       # factory monitor; runs on odyssey wherever the popup opens
+type = "popup"
+command = '''if [ "$(hostname)" = odyssey ]; then exec ~/.local/bin/factory watch; else exec ssh -t martin@odyssey '~/.local/bin/factory watch'; fi'''
+description = "factory watch"
+width = "95%"
+height = "95%"
+
+[[keys.command]]
 key = "prefix+ctrl+d"                       # prefix+shift+d is close_workspace
 type = "popup"
 command = "lazydocker"
