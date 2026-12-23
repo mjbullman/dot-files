@@ -66,3 +66,13 @@ Buffer cycling uses `BufferLineCycleNext` / `BufferLineCyclePrev`. Bufferline so
 
 - `allow-passthrough on` is **required** for snacks.image to draw through tmux into Ghostty.
 - vim-tmux-navigator is **commented out**, so `Ctrl+h/j/k/l` does not cross between tmux panes and Neovim splits. The matching Neovim plugin has been removed entirely.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues on `mjbullman/dot-files`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context: one root `GLOSSARY.md` and `docs/adr/`, created when first needed. See `docs/agents/domain.md`.
