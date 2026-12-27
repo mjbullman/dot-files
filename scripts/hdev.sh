@@ -58,6 +58,7 @@ function start_session() {
     die "herdr session ${SESSION} did not start"
 }
 
+# The command a tab with this label runs; fails for a tab hdev didn't make.
 function tab_command() {
     local spec
     for spec in "${TABS[@]}"; do
@@ -66,6 +67,9 @@ function tab_command() {
     return 1
 }
 
+# A stopped session (e.g. after a reboot) comes back with its layout, and herdr
+# resumes each Claude tab from its saved session. Every other tab is a bare shell,
+# so start its program again. Tabs hdev didn't make are left alone.
 function restore_programs() {
     local tab label pane cmd
 
@@ -82,6 +86,7 @@ function restore_programs() {
     done 3< <(hd tab list | jq -r '.result.tabs[] | "\(.tab_id) \(.label)"')
 }
 
+# A restored pane's shell starts a moment after the server does.
 function wait_for_pane() {
     for _ in {1..50}; do
         hd pane process-info --pane "$1" >/dev/null 2>&1 && return 0
@@ -97,6 +102,8 @@ function workspace_id() {
         | head -1
 }
 
+# Commands are typed into each tab's shell, so the shell (and any crash output)
+# stays visible if the program exits.
 function create_workspace() {
     local label="$1" dir="$2" created ws_id first_tab first_pane spec pane
 
@@ -118,6 +125,8 @@ function create_workspace() {
     hd tab focus "${first_tab}" >/dev/null
 }
 
+# Title-cased name for the sidebar. The remote's repo name keeps word breaks a folder
+# often drops (claude-code vs ~/.claudecode): claude-code -> Claude Code, TravelMap -> Travel Map.
 function workspace_label() {
     local dir="$1" name
 
