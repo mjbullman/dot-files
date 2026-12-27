@@ -80,6 +80,67 @@ end, { desc = 'LSP Log' })
 vim.keymap.set('n', '<leader>lr', '<cmd>lsp restart<cr>', { desc = 'LSP Restart' })
 
 -- code lens (native; only servers that advertise codeLensProvider)
+
+-- align code lenses with the line's indent. Native code lens pads each lens
+-- line to its range's start column, and vtsls starts that range at the symbol
+-- name, so lenses sat under the name instead of under `export`. Responses get
+-- their start column moved back to the indent (keeping the order of lenses on
+-- one row); the server's own range is restored before codeLens/resolve.
+-- Defined before codelens.enable() so the first request is already wrapped.
+local lens_cols = setmetatable({}, { __mode = 'k' }) -- lens -> { orig, new }
+
+local function align_lenses(bufnr, lenses)
+    local row_min = {}
+    for _, lens in ipairs(lenses) do
+        local s = lens.range.start
+        row_min[s.line] = math.min(row_min[s.line] or math.huge, s.character)
+    end
+    for _, lens in ipairs(lenses) do
+        local s = lens.range.start
+        local line = vim.api.nvim_buf_get_lines(bufnr, s.line, s.line + 1, false)[1] or ''
+        local indent = math.min(#line:match('^%s*'), row_min[s.line])
+        local new = indent + s.character - row_min[s.line]
+        lens_cols[lens] = { orig = s.character, new = new }
+        s.character = new
+    end
+end
+
+vim.api.nvim_create_autocmd('LspAttach', {
+    group = vim.api.nvim_create_augroup('codelens-align', { clear = true }),
+    callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if not client or client._codelens_aligned then
+            return
+        end
+        client._codelens_aligned = true
+        local request = client.request
+        client.request = function(self, method, params, handler, bufnr)
+            if type(handler) == 'function' and method == 'textDocument/codeLens' then
+                local inner = handler
+                handler = function(err, result, ctx, ...)
+                    if not err and result and vim.api.nvim_buf_is_valid(ctx.bufnr) then
+                        align_lenses(ctx.bufnr, result)
+                    end
+                    return inner(err, result, ctx, ...)
+                end
+            elseif type(handler) == 'function' and method == 'codeLens/resolve' and lens_cols[params] then
+                local cols = lens_cols[params]
+                params = vim.deepcopy(params)
+                params.range.start.character = cols.orig
+                local inner = handler
+                handler = function(err, result, ctx, ...)
+                    if not err and result then
+                        result.range.start.character = cols.new
+                        lens_cols[result] = cols
+                    end
+                    return inner(err, result, ctx, ...)
+                end
+            end
+            return request(self, method, params, handler, bufnr)
+        end
+    end,
+})
+
 vim.lsp.codelens.enable(true)
 
 vim.keymap.set('n', '<leader>lc', vim.lsp.codelens.run, { desc = 'Run code lens' })
