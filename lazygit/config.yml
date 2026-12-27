@@ -3,11 +3,13 @@
 # --------------------------------------------------------------------------- #
 # Author       : Martin Bullman                                               #
 # Purpose      : Custom configuration file for Lazygit git TUI                #
-# Last Updated : 2026-02-22                                                   #
+# Last Updated : 2026-12-27                                                   #
 ###############################################################################
 
 gui:
   nerdFontsVersion: "3"
+  separateStagedAndUnstagedFiles: false
+  wrapLinesInDiffView: false
   theme:
     activeBorderColor:
       - "#fab387"
@@ -25,6 +27,10 @@ gui:
       - "#f2cdcd"
     cherryPickedCommitFgColor:
       - "#89b4fa"
+    markedBaseCommitBgColor:
+      - "#f9e2af"
+    markedBaseCommitFgColor:
+      - "#1e1e2e"
     unstagedChangesColor:
       - "#f38ba8"
     defaultFgColor:
@@ -32,4 +38,4 @@ gui:
 git:
   diffRenderers:
     - colorArg: always
-      command: delta --features="catppuccin-mocha colorblind-diff" --paging=never
+      command: delta --paging=never
