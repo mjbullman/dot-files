@@ -19,10 +19,8 @@ require('flash').setup({
         autojump = false,
     },
     modes = {
-        -- flash when using f/F/t/T
         char = {
-            enabled = true,
-            jump_labels = true,
+            enabled = false,
         },
         -- flash when using /
         search = {
