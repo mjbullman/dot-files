@@ -113,7 +113,7 @@ vim.g.loaded_ruby_provider = 0
 vim.api.nvim_create_autocmd('TextYankPost', {
     group = vim.api.nvim_create_augroup('HighlightYank', {}),
     callback = function()
-        vim.hl.on_yank({
+        vim.hl.hl_op({
             higroup = 'IncSearch',
             timeout = 200,
         })
