@@ -12,7 +12,7 @@ vim.opt.wrap = false
 -- show line numbers
 vim.opt.number = true
 -- set relative line numbers
-vim.opt.relativenumber = false
+vim.opt.relativenumber = true
 
 -- use spaces instead of tabs
 vim.opt.expandtab = true
